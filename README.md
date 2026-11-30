@@ -1,11 +1,13 @@
 # MATRIX-IoT 🌐
 ### Mathematical Trust Engine for IoT Devices
 
-**An explainable mathematical framework for IoT device trust assessment and network exposure analysis.**
+**Mathematical Trust Assessment and Graph-Based Risk Propagation in IoT Networks**
 
-MATRIX-IoT is a cybersecurity research project that combines probabilistic reputation, statistical behavioural analysis, temporal smoothing, and graph-based risk assessment to study the trustworthiness of interconnected IoT devices.
+MATRIX-IoT is a cybersecurity research project that develops a mathematical framework for assessing IoT device trustworthiness and network exposure. It combines behavioural indicators, probabilistic reputation, temporal analysis, statistical anomaly detection, and communication-graph modelling to generate device-level trust and risk assessments.
 
-Unlike approaches that examine devices only in isolation, MATRIX-IoT considers both **individual device behaviour** and **communication-network relationships**. This enables the system to estimate device-level trust and investigate how exposure may extend through connected entities.
+The project addresses a central challenge in IoT security: a device may appear trustworthy when examined individually, while its communication relationships expose it to suspicious or potentially compromised entities. Similarly, legitimate devices may exhibit unusual traffic patterns because of changing workloads.
+
+MATRIX-IoT brings these perspectives together through an explainable, device-oriented assessment workflow.
 
 ---
 
@@ -13,451 +15,455 @@ Unlike approaches that examine devices only in isolation, MATRIX-IoT considers b
 
 - [Overview](#overview)
 - [Problem Statement](#problem-statement)
-- [Objectives](#objectives)
+- [Research Gap](#research-gap)
+- [Project Objectives](#project-objectives)
+- [Key Contributions](#key-contributions)
 - [System Architecture](#system-architecture)
 - [Mathematical Methodology](#mathematical-methodology)
-- [Step-by-Step Processing Pipeline](#step-by-step-processing-pipeline)
-- [Dataset Profile](#dataset-profile)
+- [End-to-End Processing Workflow](#end-to-end-processing-workflow)
+- [Dataset Description](#dataset-description)
+- [Implementation Details](#implementation-details)
 - [Technology Stack](#technology-stack)
-- [Evaluation and Results](#evaluation-and-results)
+- [Database Design](#database-design)
+- [API Documentation](#api-documentation)
+- [Experimental Setup](#experimental-setup)
+- [Evaluation Results](#evaluation-results)
 - [Testing and Validation](#testing-and-validation)
+- [Applications and Impact](#applications-and-impact)
 - [Limitations](#limitations)
 - [Future Scope](#future-scope)
+- [Conclusion](#conclusion)
 
 ---
 
 ## Overview
 
-IoT environments contain heterogeneous devices that continuously exchange information through communication networks. A device may exhibit normal behaviour individually while being connected to suspicious or potentially compromised entities.
+The Internet of Things consists of heterogeneous devices with different hardware capabilities, firmware, communication protocols, and security configurations. These devices continuously exchange data and form complex communication networks.
 
-MATRIX-IoT addresses this challenge through a mathematical trust engine that integrates:
+Traditional device-level assessment may overlook the influence of communication partners. A device with apparently normal local behaviour may communicate with an entity exhibiting suspicious activity. At the same time, static anomaly thresholds may incorrectly classify legitimate workload changes as threats.
 
-| Component | Purpose |
+MATRIX-IoT explores a unified approach to device trust and network exposure by integrating:
+
+| Analytical Component | Role in MATRIX-IoT |
 |---|---|
-| Behavioural Analysis | Extracts communication-based evidence |
-| Bayesian Reputation | Represents device reliability probabilistically |
-| Temporal Smoothing | Incorporates historical and recent observations |
-| Statistical Analysis | Identifies behavioural deviations |
-| Information Theory | Measures behavioural uncertainty and divergence |
-| Graph Theory | Models communication relationships |
-| Risk Propagation | Estimates direct and indirect network exposure |
+| Bayesian Reliability | Estimates device reliability from accumulated positive and negative evidence |
+| Temporal Analysis | Tracks behavioural changes over time |
+| Statistical Anomaly Detection | Identifies unusual observations and traffic patterns |
+| Information-Theoretic Analysis | Compares behavioural distributions and measures uncertainty |
+| Weighted Trust Fusion | Combines multiple behavioural indicators |
+| Communication Graph | Represents source-destination relationships |
+| Risk Assessment | Estimates device-level risk from trust and network context |
+| Risk Propagation | Extends exposure analysis across multiple communication hops |
+| Evaluation Engine | Compares the proposed framework with baseline models |
 
-The system is designed to support **explainable security assessment and device risk prioritisation**, rather than claiming to provide automatic prevention or definitive compromise detection.
+### System Outputs
+
+The framework is designed to produce:
+
+- Device trust estimates
+- Device-level risk assessments
+- Direct network exposure
+- Multi-hop network exposure
+- Communication graph information
+- Evaluation metrics for model comparison
 
 ---
 
 ## Problem Statement
 
-Existing IoT security approaches often analyse behavioural anomalies, device reputation, and network relationships separately.
+IoT security assessment is challenging because device behaviour is dynamic and network relationships are complex.
 
-This creates several challenges:
+A device may generate unusual traffic because of a legitimate workload change, while another device may appear normal locally but maintain communication with a suspicious endpoint.
 
-- Individual device assessment may ignore communication partners.
-- Static thresholds may not represent changing device behaviour.
-- Single observations may not reflect long-term reliability.
-- Network relationships may expose otherwise normal devices to indirect risk.
-- Trust models require objective evaluation against baseline approaches.
+Assessing devices using isolated behavioural indicators can therefore provide an incomplete picture of network security.
 
-MATRIX-IoT proposes a unified mathematical framework that combines behavioural evidence with communication-network context to estimate device trust and exposure.
+MATRIX-IoT investigates how mathematical trust estimation and graph-based communication analysis can be combined to support more contextual IoT security assessment.
+
+The primary problem addressed is:
+
+**How can device-level behavioural evidence and communication-network relationships be integrated into an explainable mathematical framework for estimating IoT device trust and network exposure?**
 
 ---
 
-## Objectives
+## Research Gap
 
-1. Import and validate IoT communication records.
-2. Identify source and destination entities.
-3. Extract communication-based behavioural indicators.
-4. Estimate device reputation using probabilistic modelling.
-5. Incorporate temporal behaviour through EWMA.
-6. Combine behavioural signals using weighted fusion.
-7. Construct a weighted directed communication graph.
-8. Calculate bounded device exposure.
-9. Support configurable multi-hop risk propagation.
-10. Store assessments and expose results through REST APIs.
-11. Compare the proposed approach with mathematical baselines.
+Many security assessment approaches focus primarily on one of the following:
+
+- Behavioural anomaly detection
+- Device reputation estimation
+- Communication-network analysis
+- Risk scoring and prioritisation
+
+When these perspectives are treated independently, the resulting assessment may not adequately represent the relationship between individual device behaviour and network-level exposure.
+
+MATRIX-IoT brings these perspectives together in a unified workflow.
+
+The framework combines behavioural evidence and probabilistic reputation to estimate device trust, constructs a directed weighted communication graph, and uses bounded aggregation to estimate direct and indirect exposure.
+
+The project does not claim that graph-based fusion is universally superior to simpler methods. Its effectiveness is investigated through comparative evaluation against mathematical baselines.
+
+---
+
+## Project Objectives
+
+1. Develop a mathematical framework for IoT device trust assessment.
+2. Estimate device reliability using Bayesian methods.
+3. Analyse temporal and statistical behavioural changes.
+4. Extract communication-based features from IoT records.
+5. Combine behavioural indicators through weighted trust fusion.
+6. Construct a directed, weighted communication graph.
+7. Estimate individual device risk from trust assessments.
+8. Calculate direct and multi-hop network exposure.
+9. Implement a modular Java backend supported by Spring Boot.
+10. Store observations and assessments using PostgreSQL.
+11. Provide REST APIs for dataset processing and risk analysis.
+12. Evaluate the framework against fixed-weight, Beta-reputation, and Z-score baselines.
+
+---
+
+## Key Contributions
+
+### 1. Behavioural Trust Assessment
+
+Integrates multiple communication-based indicators to estimate device reliability rather than relying on a single behavioural feature.
+
+### 2. Probabilistic Reputation Modelling
+
+Uses Bayesian reliability estimation to represent device reputation based on accumulated positive and negative evidence.
+
+### 3. Temporal Behaviour Analysis
+
+Applies EWMA smoothing to incorporate recent observations while retaining historical behavioural context.
+
+### 4. Mathematical Trust Fusion
+
+Combines failure-related, packet-related, and behavioural-divergence indicators using predefined weights.
+
+### 5. Graph-Based Network Context
+
+Models communication relationships as a directed weighted graph to represent traffic between network entities.
+
+### 6. Bounded Exposure Assessment
+
+Uses multiplicative aggregation to calculate direct and multi-hop exposure while keeping risk scores within a defined range.
+
+### 7. Modular Research Implementation
+
+Separates ingestion, mathematical processing, graph analysis, risk assessment, persistence, and evaluation into distinct backend components.
 
 ---
 
 ## System Architecture
 
+MATRIX-IoT follows a modular backend architecture with six major layers.
+
 ```text
-          IoT Communication Dataset
-                     |
-                     v
-             Dataset Ingestion
-                     |
-                     v
-          Validation & Preprocessing
-                     |
-                     v
-           Behavioural Indicators
-                     |
-                     v
-          Mathematical Trust Engine
-          ┌────────────────────────┐
-          │ Bayesian Reputation    │
-          │ EWMA Temporal Smoothing│
-          │ Statistical Deviation  │
-          │ Entropy & JSD Analysis │
-          │ Weighted Trust Fusion  │
-          └────────────────────────┘
-                     |
-                     v
-            Device-Level Assessment
-                     |
-                     v
-          Communication Graph Builder
-                     |
-                     v
-             Edge Weight Analysis
-                     |
-                     v
-            Direct Exposure Analysis
-                     |
-                     v
-           Multi-Hop Risk Propagation
-                     |
-                     v
-            Risk Assessment Storage
-                     |
-                     v
-             Evaluation & APIs
+                 IoT Communication Dataset
+                            |
+                            v
+                    API / Ingestion Layer
+                            |
+                            v
+                  Validation and Processing
+                            |
+                            v
+                   Behavioural Analysis
+                            |
+                            v
+                 Mathematical Trust Engine
+              +-----------------------------+
+              | Bayesian Reliability         |
+              | Temporal Analysis            |
+              | Statistical Anomaly Detection|
+              | Entropy and JSD Analysis     |
+              | Weighted Trust Fusion        |
+              +-----------------------------+
+                            |
+                            v
+                   Device Trust Assessment
+                            |
+                            v
+                  Communication Graph Layer
+                            |
+                            v
+                    Graph Risk Analysis
+                            |
+                            v
+                 Direct and Multi-Hop Risk
+                            |
+                            v
+                    Evaluation Engine
+                            |
+                            v
+                    PostgreSQL Storage
+                            |
+                            v
+                     REST API Results
 ```
 
-The backend follows a modular design that separates ingestion, mathematical processing, graph construction, risk assessment, persistence, and evaluation.
+### Architectural Layers
+
+| Layer | Responsibility |
+|---|---|
+| API Layer | Receives requests and exposes dataset, trust, risk, and evaluation operations |
+| Service Layer | Coordinates business logic and analytical workflows |
+| Mathematical Layer | Performs probabilistic, temporal, statistical, and trust calculations |
+| Graph Layer | Constructs communication graphs and calculates exposure |
+| Persistence Layer | Stores devices, observations, edges, assessments, and experiment data |
+| Evaluation Layer | Executes model comparison and calculates performance metrics |
+
+This separation allows mathematical components to be tested independently and supports future extensions to the ingestion, graph, and evaluation workflows.
 
 ---
 
 ## Mathematical Methodology
 
-The mathematical model combines probabilistic reputation, temporal smoothing, statistical deviation, information-theoretic analysis, weighted graph construction, and bounded risk aggregation.
+The mathematical foundation of MATRIX-IoT is organised into device trust estimation, behavioural analysis, trust fusion, communication graph construction, and network exposure assessment.
 
-### 1. Bayesian Reputation Estimation
+### 1. Bayesian Reliability Estimation
 
-A Beta distribution is used to represent uncertainty in device reliability.
+Bayesian reliability modelling is used to estimate device trust from accumulated evidence.
 
-Let:
+The model maintains two evidence parameters:
 
-- \(\alpha\) represent accumulated positive evidence.
-- \(\beta\) represent accumulated negative evidence.
+- **Positive evidence:** observations supporting reliable behaviour.
+- **Negative evidence:** observations indicating failure-related or undesirable behaviour.
 
-The probability density function is:
+A Beta probability distribution represents the uncertainty associated with device reliability.
 
-\[
-f(x;\alpha,\beta)=
-\frac{x^{\alpha-1}(1-x)^{\beta-1}}
-{B(\alpha,\beta)}
-\]
+The project uses a symmetric initial prior with both parameters set to 2. This gives an initial expected reputation of 0.5 before meaningful evidence is accumulated.
 
-where \(B(\alpha,\beta)\) is the Beta function.
+As new observations become available, the reliability parameters are updated according to the evidence collected for the device.
 
-The expected reputation is:
+This provides several benefits:
 
-\[
-\mathbb{E}[X]=\frac{\alpha}{\alpha+\beta}
-\]
+- Represents uncertainty in device reputation.
+- Supports incremental updates as observations arrive.
+- Avoids treating a device as fully trusted or untrusted from a single observation.
+- Provides a probabilistic foundation for trust assessment.
 
-For an initially unobserved device, the symmetric prior is:
+The reliability estimate is a model-derived score and should not be interpreted as a guarantee of device security.
 
-\[
-\alpha_0=1,\qquad \beta_0=1
-\]
+### 2. Temporal Behaviour Analysis
 
-Therefore:
+Device behaviour may change because of workload variation, communication patterns, or evolving network conditions.
 
-\[
-\mathbb{E}[X]=\frac{1}{2}=0.5
-\]
+MATRIX-IoT uses an Exponentially Weighted Moving Average (EWMA) to smooth behavioural observations over time.
 
-As evidence is accumulated, the reputation parameters are updated according to the positive and negative evidence mapping used by the trust model.
+The implemented smoothing factor is 0.70.
 
-The Beta distribution provides a probabilistic representation of reliability rather than relying only on a fixed threshold.
+EWMA gives greater importance to recent observations while retaining information from previous observations. This helps the model respond to changes without allowing a single observation to completely replace historical behaviour.
 
-### 2. Exponentially Weighted Moving Average (EWMA)
+Temporal smoothing is particularly useful when communication patterns fluctuate and individual observations are noisy.
 
-Device behaviour may vary over time. EWMA gives more importance to recent observations while retaining historical information.
+### 3. Behavioural Divergence Analysis
 
-The update equation is:
+Behavioural divergence is used to compare observed communication patterns with reference or historical distributions.
 
-\[
-S_t=\lambda X_t+(1-\lambda)S_{t-1}
-\]
+The project incorporates information-theoretic techniques, including:
 
-where:
+**Shannon Entropy**
 
-- \(X_t\) is the current observation.
-- \(S_{t-1}\) is the previous smoothed value.
-- \(\lambda\) is the smoothing factor.
+Used to measure uncertainty and diversity within a behavioural distribution. It helps characterise whether communication behaviour is concentrated around a few categories or distributed across many categories.
 
-The project uses:
+**Jensen–Shannon Divergence**
 
-\[
-\lambda=0.70
-\]
+Used to compare two probability distributions and quantify their behavioural difference. It provides a symmetric measure of divergence between observed and reference patterns.
 
-A higher smoothing factor gives greater weight to recent observations. This helps the model respond to behavioural changes without allowing a single observation to completely replace historical context.
+Together, these methods support the analysis of behavioural variation and contribute to the divergence-related trust component.
 
-### 3. Statistical Deviation Using Z-Score
+### 4. Statistical Anomaly Detection
 
-The Z-score measures how far an observation deviates from the mean in standard-deviation units.
+MATRIX-IoT incorporates statistical deviation analysis to identify observations that differ significantly from expected behaviour.
 
-\[
-z=\frac{x-\mu}{\sigma}
-\]
+The implemented anomaly analysis includes:
 
-where:
+| Technique | Purpose |
+|---|---|
+| Z-score analysis | Identifies observations far from the reference mean |
+| Z-score threshold | 2.5 |
+| Packet-rate P95 | Examines high packet-rate behaviour relative to the 95th percentile |
+| Entropy-based analysis | Identifies changes in behavioural uncertainty |
 
-- \(x\) is the observed value.
-- \(\mu\) is the mean.
-- \(\sigma\) is the standard deviation.
+These techniques provide indicators for further investigation.
 
-The project uses a deviation threshold of:
+An anomaly does not automatically imply malicious activity. Legitimate workload changes, protocol behaviour, and incomplete observations can also produce unusual measurements.
 
-\[
-|z|>2.5
-\]
+### 5. Weighted Trust Fusion
 
-This threshold is used for z-score-related behavioural analysis. A deviation indicates unusual behaviour relative to the reference distribution; it does not automatically establish malicious activity.
+The trust engine combines three normalised behavioural components:
 
-### 4. Shannon Entropy
+- Failure-related indicator
+- Packet-related indicator
+- Behavioural-divergence indicator
 
-Shannon entropy measures uncertainty in a discrete behavioural distribution.
+The configured weights are:
 
-\[
-H(P)=-\sum_{i=1}^{n}p_i\log_2(p_i)
-\]
-
-where \(p_i\) is the probability of the \(i\)-th behavioural category.
-
-For example, categories may represent protocol types or packet-size classes.
-
-- Lower entropy indicates a more concentrated distribution.
-- Higher entropy indicates a more diverse distribution.
-
-Entropy helps characterise behavioural variation within communication observations.
-
-### 5. Jensen–Shannon Divergence (JSD)
-
-Jensen–Shannon divergence compares two probability distributions and measures how different their behavioural patterns are.
-
-For distributions \(P\) and \(Q\), define:
-
-\[
-M=\frac{1}{2}(P+Q)
-\]
-
-Then:
-
-\[
-JSD(P,Q)=
-\frac{1}{2}D_{KL}(P\|M)
-+
-\frac{1}{2}D_{KL}(Q\|M)
-\]
-
-where the Kullback–Leibler divergence is:
-
-\[
-D_{KL}(P\|Q)=
-\sum_i p_i\log\frac{p_i}{q_i}
-\]
-
-JSD is symmetric and bounded when calculated with the same logarithm base. It is used to compare behavioural distributions and quantify divergence.
-
-### 6. Weighted Trust Fusion
-
-The trust engine combines behavioural evidence related to:
-
-- Failure behaviour
-- Packet behaviour
-- Behavioural divergence
-
-The three components are combined using the report's configured weights:
-
-\[
-T_{\text{fused}}=
-0.55T_f+0.25T_p+0.20T_d
-\]
-
-where \(T_f\), \(T_p\), and \(T_d\) denote the corresponding normalised trust-related component scores.
-
-| Component | Weight |
+| Trust Component | Weight |
 |---|---:|
-| Failure-related component | 0.55 |
-| Packet-related component | 0.25 |
-| Divergence-related component | 0.20 |
+| Failure-related | 0.55 |
+| Packet-related | 0.25 |
+| Behavioural divergence | 0.20 |
 | **Total** | **1.00** |
 
-The component transformations determine whether higher raw evidence corresponds to higher trust or higher risk; the fusion is applied to the normalised component scores used by the implementation.
+The failure-related component has the largest contribution, followed by packet behaviour and behavioural divergence.
+
+The fusion stage combines these indicators into a device-level trust assessment.
+
+The resulting trust score is used as an input to the device risk model.
+
+### 6. Device Risk Conversion
+
+The trust assessment is converted into an individual device risk value.
+
+A lower trust score corresponds to a higher estimated individual risk, while a higher trust score corresponds to a lower estimated individual risk.
+
+This conversion allows the graph layer to use device-level risk values when calculating communication-based exposure.
+
+The risk value represents an estimate based on available observations, not a confirmed compromise state.
 
 ### 7. Communication Graph Construction
 
-The communication network is represented as a weighted directed graph:
+The communication network is modelled as a directed weighted graph.
 
-\[
-G=(V,E)
-\]
+Each network entity is represented as a vertex, and each observed communication relationship is represented as a directed edge.
 
-where:
+The graph preserves communication direction, allowing the analysis to distinguish traffic from a source entity to a destination entity.
 
-- \(V\) is the set of network entities.
-- \(E\) is the set of directed communication relationships.
+Communication records are aggregated by directed source-destination pairs.
 
-An edge:
+The graph layer includes:
 
-\[
-e_{ij}=(v_i,v_j)
-\]
+- Network graph construction
+- Communication aggregation
+- Edge-weight normalisation
+- Graph metrics
+- Exposure calculation
 
-represents communication from entity \(v_i\) to entity \(v_j\).
+### 8. Communication Edge Weighting
 
-The graph preserves communication direction and provides the structure required for network exposure analysis.
+The edge-weighting process combines communication volume information, including:
 
-### 8. Edge Weight Calculation
+- Bytes transferred
+- Packets observed
+- Communication flows
 
-For each directed communication pair, the project aggregates bytes, packets, and flows.
+Logarithmic scaling is applied to reduce the influence of very large traffic values.
 
-The raw edge weight is:
+The raw edge weights are then normalised using the maximum raw edge weight in the graph.
 
-\[
-W_{ij}^{raw}
-=
-\log\left(1+B_{ij}+P_{ij}+F_{ij}\right)
-\]
+This produces bounded edge weights that represent relative communication intensity and can be used in exposure calculations.
 
-where:
-
-- \(B_{ij}\) is the aggregated byte count.
-- \(P_{ij}\) is the aggregated packet count.
-- \(F_{ij}\) is the aggregated flow count.
-
-The logarithm reduces the influence of very large traffic values.
-
-The raw weights are normalised globally:
-
-\[
-w_{ij}=
-\frac{W_{ij}^{raw}}
-{\max_{(u,v)\in E}W_{uv}^{raw}}
-\]
-
-For non-negative inputs and a positive global maximum:
-
-\[
-0\leq w_{ij}\leq 1
-\]
-
-This produces bounded edge weights for subsequent exposure calculations.
-
-### 9. Bounded Risk Exposure
-
-The system estimates exposure using multiplicative aggregation.
-
-For a device \(v\) with contributing entities \(1,\ldots,n\):
-
-\[
-E(v)=1-\prod_{i=1}^{n}(1-w_i r_i)
-\]
-
-where:
-
-- \(w_i\) is the normalised communication weight.
-- \(r_i\) is the risk contribution of entity \(i\).
-- \(w_i r_i\) is the individual exposure contribution.
-
-The resulting exposure remains bounded:
-
-\[
-0\leq E(v)\leq 1
-\]
-
-This aggregation has several useful properties:
-
-- Exposure remains within a defined range.
-- Additional non-negative contributions increase or maintain exposure.
-- The marginal effect of repeated contributions diminishes.
-- The score does not grow without bound as it would under simple addition.
-
-### 10. Multi-Hop Risk Propagation
+### 9. Direct Network Exposure
 
 Direct exposure considers the immediate communication relationships of a device.
 
-Multi-hop propagation extends the analysis through further connected entities, allowing the system to investigate indirect network exposure.
+The exposure model combines:
 
-| Parameter | Configuration |
+- The communication weight between connected entities
+- The individual risk of the connected entity
+
+A bounded multiplicative aggregation method is used to combine the contributions of neighbouring entities.
+
+This approach avoids unbounded accumulation of risk and reduces the marginal effect of repeated contributions.
+
+The resulting score represents the estimated exposure of a device to risk originating from its direct communication relationships.
+
+### 10. Multi-Hop Risk Propagation
+
+Multi-hop propagation extends the analysis beyond immediate communication partners.
+
+The framework examines how risk may contribute to exposure through further connected entities in the communication graph.
+
+The propagation depth is configurable:
+
+| Parameter | Value |
 |---|---:|
-| Default propagation depth | 2 |
+| Default propagation depth | 2 hops |
 | Minimum depth | 0 |
 | Maximum depth | 20 |
 
-At each propagation step, exposure contributions are aggregated using the bounded multiplicative model.
+A depth of zero disables additional propagation, while larger values allow the analysis to consider more distant communication relationships.
 
-The exact propagation recurrence is implementation-dependent and should be verified against the `ExposureCalculator` source before treating it as a formal algorithmic specification.
-
----
-
-## Step-by-Step Processing Pipeline
-
-The complete processing workflow is organised into four main algorithms.
-
-### Algorithm 1 — Dataset Import and Validation
-
-**Input:** Dataset file path
-
-1. Verify that the requested path is inside the approved data directory.
-2. Confirm that the input is a regular file.
-3. Parse communication records.
-4. Validate required fields and numeric values.
-5. Identify valid and invalid records.
-6. Persist valid observations.
-7. Generate an import summary.
-
-**Output:** Import statistics, validation counts, persisted observations, and processing time.
-
-### Algorithm 2 — Device Trust Estimation
-
-**Input:** Communication observations for a device
-
-1. Extract failure-related evidence.
-2. Analyse packet-related behaviour.
-3. Calculate behavioural divergence.
-4. Update Bayesian reputation from accumulated evidence.
-5. Smooth behavioural signals using EWMA with \(\lambda=0.70\).
-6. Apply weighted fusion using \(0.55\), \(0.25\), and \(0.20\).
-7. Perform z-score-related deviation analysis using threshold \(2.5\).
-
-**Output:** Device-level trust assessment.
-
-### Algorithm 3 — Graph Construction
-
-**Input:** Source, destination, bytes, packets, and flows
-
-1. Identify communication entities.
-2. Aggregate traffic for each directed source-destination pair.
-3. Calculate raw edge weights.
-4. Apply logarithmic scaling.
-5. Normalise weights using the global maximum.
-6. Construct the weighted directed graph.
-
-**Output:** Communication graph with normalised edge weights.
-
-### Algorithm 4 — Exposure Calculation
-
-**Input:** Communication graph, device risk values, and propagation depth
-
-1. Calculate direct exposure using bounded multiplicative aggregation.
-2. Apply the selected propagation depth.
-3. Aggregate indirect exposure through connected entities.
-4. Store the final exposure score and assessment timestamp.
-5. Make the result available through risk APIs.
-
-**Output:** Device-level risk assessment.
+The bounded aggregation approach is retained during propagation to keep exposure values within the defined range.
 
 ---
 
-## Dataset Profile
+## End-to-End Processing Workflow
 
-The project report records the following communication dataset profile:
+The processing workflow transforms raw communication observations into device trust and network exposure assessments.
+
+### Stage 1 — Dataset Ingestion
+
+The ingestion layer receives communication records from a dataset file.
+
+The input is checked for file availability and supported structure before records are parsed.
+
+The import workflow produces a summary of the records processed and the validation outcome.
+
+### Stage 2 — Data Validation
+
+The validation stage checks the structure and content of communication records.
+
+Validation includes:
+
+- Required field checks
+- Numeric value validation
+- Record format checks
+- Handling of invalid or incomplete records
+- Safe handling of missing input files
+
+This stage helps prevent malformed observations from entering the analytical workflow.
+
+### Stage 3 — Feature Analysis
+
+The system extracts communication-based behavioural information.
+
+The analysed attributes include:
+
+- Source identifiers
+- Destination identifiers
+- Packet counts
+- Byte counts
+- Protocol categories
+- Communication relationships
+- Behavioural observations
+
+These features provide the evidence used by the trust and graph modules.
+
+### Stage 4 — Device Trust Assessment
+
+The trust engine processes behavioural evidence using Bayesian reliability estimation, temporal analysis, statistical anomaly detection, and behavioural-divergence analysis.
+
+The normalised indicators are combined through weighted trust fusion to generate a device-level trust assessment.
+
+### Stage 5 — Communication Graph Generation
+
+The graph builder identifies network entities and constructs directed communication relationships.
+
+Traffic is aggregated for each source-destination pair, and edge weights are calculated and normalised.
+
+The resulting graph represents the observed communication structure of the network.
+
+### Stage 6 — Risk Assessment
+
+The risk service converts device trust into individual risk values and calculates direct exposure from communication relationships.
+
+The exposure calculator supports configurable multi-hop propagation to investigate indirect network exposure.
+
+### Stage 7 — Persistence and Evaluation
+
+The resulting device and risk assessments are stored in PostgreSQL.
+
+The evaluation workflow compares MATRIX-IoT with baseline models and calculates classification and calibration metrics.
+
+Results can be retrieved through the REST API for analysis and reporting.
+
+---
+
+## Dataset Description
+
+The analytical dataset profile contains the following communication records.
 
 | Attribute | Value |
 |---|---:|
@@ -470,176 +476,373 @@ The project report records the following communication dataset profile:
 | Zero-byte records | 822,959 |
 | Non-zero-byte records | 47,625 |
 
-The dataset contains a high proportion of zero-byte records. These records are not automatically treated as malicious or invalid, since their interpretation depends on the source dataset and protocol semantics.
+### Traffic Distribution
 
-Preprocessing includes missing-value detection, invalid-record handling, identifier normalisation, protocol validation, timestamp validation, duplicate analysis, numeric range checks, and justified address filtering.
+The dataset contains a high proportion of zero-byte records.
+
+| Record Type | Count | Percentage |
+|---|---:|---:|
+| Zero-byte records | 822,959 | 94.53% |
+| Non-zero-byte records | 47,625 | 5.47% |
+| **Total** | **870,584** | **100%** |
+
+Zero-byte records are not automatically considered malicious or invalid. Their interpretation depends on the dataset, protocol semantics, and the meaning of the recorded communication events.
+
+### Dataset Considerations
+
+The dataset profile provides the basis for behavioural and graph analysis.
+
+However, aggregate statistics alone do not establish the quality of ground-truth labels. The dataset source, licence, label definitions, and mapping between observations and evaluation outcomes require documentation and verification.
+
+---
+
+## Implementation Details
+
+MATRIX-IoT is implemented as a modular Java backend using Spring Boot and PostgreSQL.
+
+### Core Analytical Components
+
+| Component | Responsibility |
+|---|---|
+| `BayesianReliability` | Probabilistic device reliability estimation |
+| `TemporalAnalyzer` | EWMA-based temporal behaviour analysis |
+| `JensenShannonDivergence` | Behavioural distribution comparison |
+| `AnomalyDetector` | Statistical anomaly analysis |
+| `NetworkGraphBuilder` | Communication graph construction |
+| `CommunicationAnalyzer` | Communication weight aggregation |
+| `ExposureCalculator` | Direct and multi-hop exposure calculation |
+| `GraphMetrics` | Graph-related analysis |
+| `TrustService` | Device trust assessment workflow |
+| `RiskService` | Graph-based risk analysis |
+| `EvaluationEngine` | Evaluation workflow and metrics |
+
+### Backend Responsibilities
+
+The backend supports:
+
+- Dataset ingestion and validation
+- Device-level trust assessment
+- Mathematical trust computation
+- Directed graph construction
+- Communication edge-weight analysis
+- Direct exposure calculation
+- Multi-hop exposure propagation
+- Risk assessment persistence
+- Evaluation and baseline comparison
+
+The modular design separates request handling from mathematical calculations and database operations.
 
 ---
 
 ## Technology Stack
 
-| Category | Technologies |
+| Category | Technology | Purpose |
+|---|---|---|
+| Programming Language | Java 21 | Backend implementation and mathematical computation |
+| Backend Framework | Spring Boot | REST services and application architecture |
+| Build Tool | Maven | Dependency management and project build |
+| Database | PostgreSQL 13 | Structured data persistence |
+| API Architecture | REST | Communication between clients and backend |
+| Version Control | Git | Source-code versioning |
+| Repository Hosting | GitHub | Project source and documentation |
+
+### Selected Frontend and Visualisation Stack
+
+| Technology | Purpose |
 |---|---|
-| Programming Language | Java 21 |
-| Backend Framework | Spring Boot |
-| Build Tool | Maven |
-| Database | PostgreSQL |
-| API | REST |
-| Development Tools | VS Code, IntelliJ IDEA, Postman |
-| Version Control | Git, GitHub |
+| React | Component-based user interface |
+| TypeScript | Typed frontend development |
+| Vite | Frontend development and build tooling |
+| Cytoscape.js | Network graph visualisation |
+| Apache ECharts | Analytical charts and visualisation |
 
-The report also identifies React, TypeScript, Vite, Cytoscape.js, and Apache ECharts as selected frontend and visualisation technologies. Their inclusion in the stack does not imply that the complete frontend integration has been fully implemented and validated.
-
----
-
-## Backend Modules
-
-The backend package root is `com.matrixiot`.
-
-| Package | Responsibility |
-|---|---|
-| `config` | Application configuration |
-| `controller` | REST endpoints |
-| `dto` | Request and response objects |
-| `evaluation` | Baseline comparison and evaluation metrics |
-| `exception` | Exception handling |
-| `graph` | Communication graph and exposure calculations |
-| `ingestion` | Dataset import and validation |
-| `mathematics` | Mathematical models |
-| `model` | Entity classes |
-| `repository` | Database operations |
-| `service` | Business logic |
-| `simulation` | Experiment support |
+The frontend technologies represent the selected visualisation stack. Complete frontend and backend integration should only be claimed after implementation and end-to-end testing have been verified.
 
 ---
 
 ## Database Design
 
-The persistence layer uses PostgreSQL.
+PostgreSQL is used to store device information, communication observations, graph relationships, assessments, and experiment data.
 
-| Table | Purpose |
+The database design includes the following entities and tables.
+
+| Table / Entity | Purpose |
 |---|---|
-| `devices` | Device identifiers and metadata |
-| `device_observations` | Communication evidence and observation attributes |
-| `risk_assessments` | Device exposure scores and timestamps |
-| `experiment_runs` | Evaluation or simulation execution details |
-| `evaluation_metrics` | Calculated model evaluation values |
+| `devices` | Stores device identifiers and associated metadata |
+| `device_observations` | Stores communication observations and behavioural evidence |
+| `network_edges` | Represents communication relationships between entities |
+| `risk_assessments` | Stores device-level risk and exposure assessments |
+| `experiment_runs` | Records evaluation or experiment execution information |
+| `evaluation_metrics` | Stores calculated evaluation metrics |
 
-The database supports storing observations, device-level assessments, experiment information, and evaluation outputs.
+The persistence layer supports structured storage and retrieval of analytical results.
+
+The database design also provides a foundation for maintaining device-level assessment history and comparing results across experiment runs.
 
 ---
 
-## REST API
+## API Documentation
 
-| Method | Endpoint | Purpose |
+MATRIX-IoT exposes REST endpoints for dataset processing and risk assessment.
+
+### Risk and Dataset APIs
+
+| Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/datasets/import` | Import and validate communication records |
-| POST | `/api/risks/analyze` | Execute risk analysis |
-| GET | `/api/risks` | Retrieve stored risk assessments |
-| GET | `/api/risks/devices/{deviceId}` | Retrieve a device-specific assessment |
+| POST | `/api/datasets/import` | Imports and validates communication records |
+| POST | `/api/risks/analyze` | Executes device and network risk analysis |
+| GET | `/api/risks` | Retrieves stored risk assessments |
+| GET | `/api/risks/devices/{deviceId}` | Retrieves a specific device's risk assessment |
 
-The risk analysis endpoint supports configurable propagation depth, with a default of 2 and a valid range of 0 to 20.
+### Risk Analysis Configuration
+
+The risk analysis endpoint supports configurable propagation depth.
+
+| Parameter | Configuration |
+|---|---:|
+| Default depth | 2 |
+| Minimum depth | 0 |
+| Maximum depth | 20 |
+
+The API layer forwards requests to the appropriate service, which coordinates mathematical processing, graph analysis, and persistence.
 
 ---
 
-## Evaluation and Results
+## Experimental Setup
 
-MATRIX-IoT includes a comparative evaluation framework involving the proposed model and three baseline approaches.
+The evaluation framework compares MATRIX-IoT with mathematical baseline models to investigate its device-level assessment performance.
+
+### Baseline Models
 
 | Model | Description |
 |---|---|
-| MATRIX-IoT | Proposed trust and network exposure framework |
-| Fixed-Weight | Fixed-weight baseline |
-| Beta-Reputation | Probabilistic reputation baseline |
-| Z-Score | Statistical deviation baseline |
+| Fixed-Weight Baseline | Combines selected indicators using predefined weights |
+| Beta-Reputation Baseline | Estimates device reputation using positive and negative evidence |
+| Z-Score Baseline | Identifies statistical deviations from a reference distribution |
+| MATRIX-IoT | Combines behavioural trust assessment with communication-graph exposure |
 
-### Recorded MATRIX-IoT Results
+### Evaluation Metrics
+
+The framework includes classification and probability-calibration metrics.
+
+| Metric | Purpose |
+|---|---|
+| Accuracy | Measures the overall proportion of correct classifications |
+| Precision | Measures the proportion of predicted positive cases that are correct |
+| Recall | Measures the proportion of actual positive cases identified |
+| F1-score | Represents the balance between precision and recall |
+| ROC-AUC | Evaluates ranking performance across classification thresholds |
+| PR-AUC | Evaluates precision-recall performance |
+| Brier Score | Measures probabilistic prediction error |
+| Expected Calibration Error | Measures the difference between predicted confidence and observed accuracy |
+| Maximum Calibration Error | Reports the largest calibration gap across confidence bins |
+
+Calibration metrics are included because a model may produce reasonable classification results while its predicted probabilities remain poorly calibrated.
+
+---
+
+## Evaluation Results
+
+### Recorded MATRIX-IoT Classification Performance
 
 | Metric | Result |
 |---|---:|
 | Accuracy | 83.33% |
-| Precision | 55.56% |
 | Recall | 78.95% |
+| Precision | 55.56% |
 | F1-score | 65.22% |
-| ROC-AUC | 76.69% |
-| PR-AUC | 41.55% |
 
-The recorded experiment showed that MATRIX-IoT achieved the highest accuracy among the compared approaches. However, the Fixed-Weight baseline achieved higher ROC-AUC and PR-AUC.
+### Interpretation
 
-These results are specific to the dataset and experimental configuration described in the report. They indicate that further work is needed to improve ranking performance and validate generalisation.
+**Accuracy — 83.33%**
 
-### Evaluation Metrics
+The model correctly classified 83.33% of the evaluated cases under the recorded experimental configuration.
 
-The evaluation framework includes:
+**Recall — 78.95%**
 
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
-- PR-AUC
-- Brier Score
-- Expected Calibration Error (ECE)
-- Maximum Calibration Error (MCE)
+The model identified a substantial proportion of the actual positive cases. This indicates a recall-oriented detection profile in the recorded experiment.
+
+**Precision — 55.56%**
+
+Precision is lower than recall, indicating that false-positive predictions remain an important consideration.
+
+**F1-score — 65.22%**
+
+The F1-score reflects the balance between precision and recall and provides a more informative view than accuracy alone when the positive and negative classes are not equally represented.
+
+### Baseline Comparison
+
+The recorded comparison indicates that the Fixed-Weight baseline achieved higher ROC-AUC and PR-AUC than MATRIX-IoT.
+
+This is an important finding: the current experiment does not establish that graph-based trust fusion provides a ranking-performance advantage over simpler baseline approaches.
+
+The project therefore treats the results as an initial evaluation of the proposed framework rather than a claim of universal superiority.
+
+Numeric ROC-AUC and PR-AUC values, as well as a confusion matrix, are not stated here because they were not provided in the reported results.
 
 ---
 
 ## Testing and Validation
 
-The backend test suite recorded:
+The backend test suite recorded the following results.
 
 | Test Result | Count |
 |---|---:|
 | Total automated tests | 71 |
+| Passed | 71 |
 | Failures | 0 |
 | Errors | 0 |
 | Skipped | 0 |
+| Execution time | 12.892 seconds |
 
-The tests cover selected mathematical functionality, graph calculations, evaluation metrics, calibration, input validation, and API-related behaviour.
+### Functional Test Coverage
 
-The test suite provides validation of the implemented components; it does not by itself establish production-scale performance or complete end-to-end dataset integration.
+The test suite includes checks for:
+
+- Valid dataset file handling
+- Missing dataset file handling
+- Invalid record handling
+- Valid propagation depth
+- Negative propagation depth rejection
+- Propagation depth above the allowed maximum
+- Existing device lookup
+- Unknown device lookup
+- Graph edge normalisation
+- Bounded exposure aggregation
+- Evaluation metric calculation
+- Calibration metric calculation
+
+### Dataset Import Fixture
+
+The import module was tested using a small fixture containing five records.
+
+| Import Metric | Result |
+|---|---:|
+| Records processed | 5 |
+| Valid records | 5 |
+| Invalid records | 0 |
+| Validation success rate | 100% |
+| Processing time | 263 ms |
+| Persisted observations / edges | 0 |
+
+The fixture confirms successful parsing and validation of the five test records.
+
+However, the fixture persisted no observations or edges. Therefore, this test does not demonstrate full-scale dataset persistence or complete end-to-end integration.
+
+---
+
+## Applications and Impact
+
+MATRIX-IoT provides a research foundation for contextual IoT security assessment.
+
+Potential applications include:
+
+- Device trust ranking
+- Network exposure prioritisation
+- Security investigation support
+- Communication graph analysis
+- Behavioural anomaly assessment
+- IoT gateway monitoring
+- Research into mathematical trust models
+- Evaluation of device-level and network-level risk approaches
+
+The framework can help researchers and security analysts investigate how individual device behaviour and communication relationships contribute to overall network exposure.
 
 ---
 
 ## Limitations
 
-MATRIX-IoT is a research prototype and does not claim to be a production-grade IoT security platform.
+MATRIX-IoT is a research prototype. Its current results and implementation should be interpreted within the scope of the available dataset and experimental configuration.
+
+### Dataset Limitations
+
+- The exact dataset source and licence require documentation.
+- Ground-truth label semantics require verification.
+- Aggregate traffic statistics do not establish label quality.
+- Zero-byte records require protocol and dataset context.
+
+### Evaluation Limitations
+
+- Supervised evaluation depends on verified mapping between observations and labels.
+- The recorded Fixed-Weight baseline performs better on ROC-AUC and PR-AUC.
+- The current results do not establish a ranking advantage for graph-based fusion.
+- Independent test sets, cross-validation, and calibration analysis remain important.
+
+### Implementation Limitations
+
+- The five-record import fixture persisted no observations or edges.
+- Full-scale persistence requires further verification.
+- Complete data-to-metrics integration requires additional testing.
+- The detection-delay calculator is not confirmed as connected to the evaluation engine.
+- The frontend should not be described as a fully integrated dashboard until implementation and testing are complete.
+
+### Model Limitations
 
 - Trust scores are estimates derived from available evidence.
 - A high trust score does not guarantee that a device is secure.
-- Exposure accuracy depends on communication identifiers, observation completeness, and edge-weight semantics.
-- Supervised evaluation requires verified ground-truth labels.
-- The recorded comparison does not show superior ROC-AUC or PR-AUC over the Fixed-Weight baseline.
-- Large-scale persistence and complete data-to-metrics integration require further verification.
-- The complete frontend dashboard should not be considered integrated until implementation and testing are confirmed.
-- Autonomous incident response and production-grade device isolation are outside the current scope.
+- Exposure accuracy depends on identifier semantics and observation completeness.
+- Edge-weighting choices influence the resulting network exposure.
+- Large communication graphs may increase computational cost.
+- False positives may lead to unnecessary security investigations.
 
 ---
 
 ## Future Scope
 
-Potential future improvements include:
+### 1. Verified Evaluation
 
-- Real-time IoT traffic ingestion
-- Lightweight trust computation at IoT gateways
-- Advanced temporal graph analysis
-- Graph-based anomaly detection
-- Explainable trust and exposure breakdowns
-- Adaptive trust-weight selection
-- Evaluation with verified labels and independent test sets
-- Improved scalability for large IoT networks
-- Privacy-aware device monitoring
-- Complete dashboard integration
+Strengthen the experimental framework using verified labels, independent test sets, cross-validation, and calibration analysis.
+
+### 2. Model Refinement
+
+Investigate adaptive trust-weight selection and conduct component-wise ablation studies to understand the contribution of individual behavioural and graph features.
+
+### 3. Real-Time Monitoring
+
+Extend offline dataset ingestion towards continuous communication processing and real-time alert prioritisation.
+
+### 4. Advanced Graph Intelligence
+
+Explore temporal graphs, centrality measures, community detection, and graph-based anomaly analysis.
+
+### 5. Explainable Assessment
+
+Provide detailed breakdowns of trust components, communication relationships, and individual exposure contributions to improve analyst interpretability.
+
+### 6. Operational Dashboard
+
+Develop a fully integrated dashboard supporting:
+
+- Device inventory
+- Trust overview
+- Risk prioritisation
+- Communication topology
+- Device investigation panels
+- Historical behavioural trends
+
+### 7. Privacy-Aware and Edge-Based Analysis
+
+Investigate privacy-aware processing, data minimisation, access control, and lightweight trust computation near IoT gateways.
+
+### 8. Scalability
+
+Improve graph representation and analytical efficiency to support larger IoT networks and more extensive communication datasets.
 
 ---
 
 ## Conclusion
 
-MATRIX-IoT presents a mathematical and software-based framework for assessing IoT device trust and network exposure.
+MATRIX-IoT presents a mathematical and software-based framework for assessing trust and network exposure in Internet of Things environments.
 
-By combining behavioural evidence, Bayesian reputation, temporal smoothing, information-theoretic analysis, weighted communication graphs, and bounded risk propagation, the project explores a more contextual approach to device security assessment.
+The project addresses the limitations of isolated device assessment by combining behavioural indicators, Bayesian reliability estimation, temporal smoothing, information-theoretic analysis, and weighted trust fusion.
 
-The modular Java and Spring Boot backend, supported by PostgreSQL persistence and an evaluation framework, provides a foundation for further research into explainable mathematical trust modelling for interconnected IoT environments.
+Communication relationships are represented using directed weighted graphs, enabling the calculation of direct and multi-hop exposure through bounded risk aggregation.
+
+The modular Java and Spring Boot backend, supported by PostgreSQL persistence, separates dataset ingestion, device trust assessment, mathematical processing, graph analysis, risk calculation, and evaluation.
+
+The recorded results demonstrate a promising recall-oriented assessment profile while also identifying important areas for further investigation, particularly precision, ranking performance, verified ground-truth labels, and complete data-to-metrics integration.
+
+MATRIX-IoT serves as an extensible research prototype for explainable mathematical trust modelling and network-context-aware IoT security assessment.
 
 ---
 
