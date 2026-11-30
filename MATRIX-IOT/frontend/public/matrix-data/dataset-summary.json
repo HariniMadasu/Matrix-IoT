@@ -1,0 +1,29 @@
+{
+  "dataset": "Network_dataset_1.csv",
+  "records": 1000000,
+  "file_size_bytes": 146725605,
+  "file_size_mb": 146.73,
+  "columns": 46,
+  "source_ip_count": 97,
+  "destination_ip_count": 1499,
+  "unique_endpoint_ip_count": 1563,
+  "unique_source_destination_pairs": 2108,
+  "total_flows": 1000000,
+  "labels": {
+    "scanning": 791321,
+    "normal": 208679
+  },
+  "protocols": {
+    "tcp": 900256,
+    "udp": 91857,
+    "icmp": 7887
+  },
+  "timestamp_start_utc": "2019-04-02T09:45:58+00:00",
+  "timestamp_end_utc": "2019-04-23T13:23:00+00:00",
+  "important_limitations": [
+    "The dataset labels are normal/scanning, not hardware sensor types.",
+    "No model probability/decision scores are present in the CSV; an ROC curve cannot be calculated from labels alone.",
+    "Observed scanning_share is a descriptive dataset statistic, not a calibrated trust score or model output.",
+    "Destination-only IPs have no source-side behavioural label and should be shown as Unknown until assessed."
+  ]
+}

@@ -1,0 +1,33 @@
+﻿spring:
+  application:
+    name: matrix-iot-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/matrix_iot
+    username: postgres
+    password: 'hari@psql76'
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+logging:
+  level:
+    root: INFO
+    com.matrixiot: DEBUG
+
+
